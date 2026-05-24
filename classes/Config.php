@@ -174,8 +174,11 @@ class Config extends CFConfig {
      */
     public function getConnection() 
     {
-        $this->connection = mysql_connect($this->_params['database.default.host'], $this->_params['database.default.user'], $this->_params['database.default.password']) or die('ERRO  AO CONECTAR!');
-        mysql_select_db($this->_params['database.default.database'], $this->connection);
+        trigger_error('Config::getConnection() está obsoleto; use Connection (PDO).', E_USER_DEPRECATED);
+
+        $connection = new Connection();
+        $this->connection = $connection->connection;
+
         return $this->connection;
     }
 

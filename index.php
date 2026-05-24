@@ -64,7 +64,8 @@ function HandleFatalError() {
 /**
  * Forçar o nome da sessão para integração com o SGDoc-E
  */
-session_name('sisicmbio');
+$sessionName = getenv('SGDOC_SESSION_NAME') ? getenv('SGDOC_SESSION_NAME') : 'sisicmbio';
+session_name($sessionName);
 
 /**
  * Config
